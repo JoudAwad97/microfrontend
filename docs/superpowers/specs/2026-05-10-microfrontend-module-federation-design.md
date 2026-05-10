@@ -46,13 +46,13 @@ Rationale:
 - `@module-federation/nextjs-mf` currently supports Next.js `^12 || ^13 || ^14 || ^15`, React `^17 || ^18 || ^19`, and Webpack `^5.40.0`.
 - Next.js latest is newer than that support range, so the concept repo should pin a supported version instead of chasing latest framework defaults.
 - The Module Federation Next.js documentation identifies Pages Router as supported and App Router as unsupported/not recommended.
-- Modern Next.js defaults to Turbopack for development, while this integration requires Webpack. Scripts should explicitly run `next dev --webpack` and `next build --webpack`.
+- This integration requires Webpack and local Webpack internals. Because the repo pins Next.js 15, scripts should set `NEXT_PRIVATE_LOCAL_WEBPACK=true` and avoid `--turbopack`. Next.js 15 uses Webpack by default unless Turbopack is explicitly enabled.
 
 References:
 
 - Module Federation Next.js docs: https://module-federation.io/guide/framework/nextjs.html
 - Next.js Webpack config docs: https://nextjs.org/docs/pages/api-reference/config/next-config-js/webpack
-- Next.js installation docs describing the Webpack flag: https://nextjs.org/docs/app/getting-started/installation
+- Next.js 15 CLI docs: https://nextjs.org/docs/15/pages/api-reference/cli/next
 
 ## Repository Structure
 

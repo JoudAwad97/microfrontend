@@ -2,7 +2,9 @@
 
 ## Status
 
-Approved for implementation planning on 2026-05-10.
+Superseded on 2026-05-10 by `docs/superpowers/specs/2026-05-10-api-composition-design.md`.
+
+This file is kept for history only. Do not use it for current implementation work.
 
 ## Source Context
 

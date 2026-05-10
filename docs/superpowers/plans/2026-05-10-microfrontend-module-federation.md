@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Status:** Superseded on 2026-05-10 by `docs/superpowers/specs/2026-05-10-api-composition-design.md`. This plan is kept for history only. Do not execute it for the current project direction.
+
 **Goal:** Build a compact runnable Next.js microfrontend teaching demo with one shell, two remotes, Module Federation runtime composition, architecture docs, and independent CI examples.
 
 **Architecture:** A pnpm monorepo contains `apps/shell` as the Module Federation host, `apps/catalog` and `apps/checkout` as remotes, and `packages/contracts` as the typed communication contract package. The shell owns page composition and remote error boundaries; the remotes own feature UI; docs explain the architecture with Mermaid diagrams.

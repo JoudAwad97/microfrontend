@@ -1,0 +1,54 @@
+.title {
+  font-size: 26px;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+}
+
+.copy {
+  color: #cbd5e1;
+  margin: 0 0 18px;
+}
+
+.copy code {
+  color: #fbbf24;
+}
+
+.products {
+  display: grid;
+  gap: 10px;
+}
+
+.products button {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.74);
+  border: 1px solid rgba(248, 250, 252, 0.16);
+  border-radius: 8px;
+  color: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  justify-content: space-between;
+  padding: 12px;
+}
+
+.products strong {
+  color: #fbbf24;
+}
+
+.total {
+  align-items: center;
+  border-top: 1px solid rgba(248, 250, 252, 0.16);
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+.total span {
+  color: #cbd5e1;
+}
+
+.total strong {
+  color: #fbbf24;
+  font-size: 34px;
+}

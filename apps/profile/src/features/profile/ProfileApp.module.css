@@ -1,0 +1,73 @@
+.title {
+  font-size: 26px;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+}
+
+.copy {
+  color: #cbd5e1;
+  margin: 0 0 18px;
+}
+
+.copy code {
+  color: #fbbf24;
+}
+
+.card {
+  background: #0f172a;
+  border: 1px solid rgba(248, 250, 252, 0.16);
+  border-radius: 8px;
+  display: grid;
+  gap: 5px;
+  margin-bottom: 16px;
+  padding: 14px;
+}
+
+.card span,
+.card small,
+.facts dt {
+  color: #94a3b8;
+}
+
+.card strong {
+  font-size: 26px;
+}
+
+.facts {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.facts div {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.facts dt,
+.facts dd {
+  margin: 0;
+}
+
+.facts dd {
+  color: #bae6fd;
+  font-weight: 900;
+}
+
+.button {
+  background: #06b6d4;
+  border: 0;
+  border-radius: 6px;
+  color: #082f49;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 900;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}

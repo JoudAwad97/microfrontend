@@ -10,3 +10,6 @@ coverage/
 .DS_Store
 .superpowers/
 .worktrees/
+
+post/*
+docs/superpowers/

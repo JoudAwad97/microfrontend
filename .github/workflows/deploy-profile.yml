@@ -1,0 +1,52 @@
+name: Deploy Profile MFE
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/profile/**"
+      - "packages/contracts/**"
+      - "packages/ui/**"
+      - "webpack.shared.cjs"
+      - "package.json"
+      - "package-lock.json"
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      CF_DISTRIBUTION_ID: ${{ secrets.CF_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run build -w apps/profile
+      - name: Configure AWS credentials
+        if: ${{ env.S3_BUCKET != '' || env.CF_DISTRIBUTION_ID != '' }}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+      - name: Upload chunks with long-lived cache
+        if: ${{ env.S3_BUCKET != '' }}
+        run: |
+          aws s3 sync apps/profile/dist/ s3://$S3_BUCKET/profile/ \
+            --cache-control "public, max-age=31536000, immutable" \
+            --exclude "remoteEntry.js"
+      - name: Upload remoteEntry.js without storage cache
+        if: ${{ env.S3_BUCKET != '' }}
+        run: |
+          aws s3 cp apps/profile/dist/remoteEntry.js \
+            s3://$S3_BUCKET/profile/remoteEntry.js \
+            --cache-control "no-cache, no-store, must-revalidate"
+      - name: Invalidate remoteEntry only
+        if: ${{ env.CF_DISTRIBUTION_ID != '' }}
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id $CF_DISTRIBUTION_ID \
+            --paths "/profile/remoteEntry.js"

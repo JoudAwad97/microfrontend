@@ -1,0 +1,14 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0f172a;
+  font-family:
+    Avenir Next,
+    Segoe UI,
+    Helvetica Neue,
+    Arial,
+    sans-serif;
+}

@@ -1,0 +1,11 @@
+.log h3 {
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.log ol {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding-left: 22px;
+}

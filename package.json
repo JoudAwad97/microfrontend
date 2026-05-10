@@ -1,0 +1,36 @@
+{
+  "name": "final-md-microfrontend-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n shell,dashboard,profile,cart -c blue,cyan,magenta,yellow \"npm run dev -w apps/shell\" \"npm run dev -w apps/dashboard\" \"npm run dev -w apps/profile\" \"npm run dev -w apps/cart\"",
+    "dev:shell": "npm run dev -w apps/shell",
+    "dev:dashboard": "npm run dev -w apps/dashboard",
+    "dev:profile": "npm run dev -w apps/profile",
+    "dev:cart": "npm run dev -w apps/cart",
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.26.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "babel-loader": "^9.2.1",
+    "concurrently": "^9.1.2",
+    "css-loader": "^7.1.2",
+    "dotenv": "^16.4.7",
+    "html-webpack-plugin": "^5.6.3",
+    "style-loader": "^4.0.0",
+    "vitest": "^2.1.8",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.0"
+  }
+}
